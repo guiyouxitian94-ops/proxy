@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Viewer</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      background: #111;
+      color: #fff;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    iframe {
+      margin-top: 20px;
+      width: 100%;
+      height: 80vh;
+      border: none;
+      background: #fff;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Simple Viewer</h2>
+
+  <input id="url" placeholder="https://example.com">
+  <button onclick="loadSite()">表示</button>
+
+  <iframe id="frame"></iframe>
+
+  <script>
+    function loadSite() {
+      let url = document.getElementById("url").value.trim();
+
+      if (!url.startsWith("http")) {
+        url = "https://" + url;
+      }
+
+      // GASのURLに転送（ここを書き換える）
+      const proxy = "https://script.google.com/a/macros/mie-c.ed.jp/s/AKfycbzT-DxBOlWKRDkNvLygRffXzjEUXGptFYWQ-zRKnGmh66EkP0YADdiNcwxLqMuACCgA/exec?url=";
+
+      document.getElementById("frame").src = proxy + encodeURIComponent(url);
+    }
+  </script>
+</body>
+</html>
